@@ -28,7 +28,8 @@ and the providers a resource may come from, with their licences, in [`providers.
 - **the repository** — the licence and README are present, every YAML file parses, no file is larger
   than 5 MB ([`.github/scripts/validate.py`](.github/scripts/validate.py));
 - **the nodes** — every node folder, `regions.yaml`, and the links between nodes, by Comeni Code's
-  `code-schema validate`, pinned to a commit. Errors appear on the lines of the pull request's diff.
+  `code-schema validate`, pinned to a commit. Errors appear on the lines of the pull request's diff;
+- **their names** — a node that was renamed or removed is said in `names.yaml` (below).
 
 Run the node check locally from this folder:
 
@@ -46,12 +47,24 @@ Tagged releases are citable snapshots.
 
 ## What a node will look like
 
-A folder per node, named by the node's id: `node.yaml` (title, claim, region, level, minutes, and
+A folder per node, whose first name is the node's id for good: `node.yaml` (title, claim, region, level, minutes, and
 its *needs*, *goes deeper* and *related* links, each with a reason), `body.md` in
 [MyST Markdown](https://mystmd.org/) limited to Comeni's own directives, and YAML data files for
 figures and problems. The format is defined in Comeni Code's specs for
 [the node folder](https://github.com/comeni-project/Comeni-Code/blob/main/docs/superpowers/specs/2026-09-18-m1-node-folder-and-core-fields-design.md)
 and [its links](https://github.com/comeni-project/Comeni-Code/blob/main/docs/superpowers/specs/2026-09-18-m1-links-in-the-schema-design.md).
+
+## Renaming or removing a node
+
+Links, and what learners know, name a node by its id, so the id stays when the folder's name changes. Moving a
+folder to another region needs nothing. Renaming or removing one is written in `names.yaml`, in the
+same pull request:
+
+```yaml
+renamed:
+  tpm: [transcripts-per-million]   # the id, then every later name, the last being the folder's
+removed: [old-topic]               # these ids are never used again
+```
 
 ## Licence
 
