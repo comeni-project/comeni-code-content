@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2 # the commit and the one before it
 
       - name: Install uv
         uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
@@ -25,7 +27,11 @@ jobs:
 
       # The node format, checked by Comeni Code's validator at a pinned commit. Moving the pin is a
       # pull request of its own, so this repository's CI proves the content passes the newer rules.
+      # `--since` compares the names of the nodes with the content before this change: a node's id
+      # never goes or comes back unsaid (names.yaml). The commit before is the first parent, both of
+      # a pull request's test merge and of a squash on main.
       - name: Validate nodes
-        run: >
-          uvx --from "git+https://github.com/comeni-project/Comeni-Code@38d09dcc174c435e007fcfe3ea845a2cbdb2c27e#subdirectory=packages/code-schema"
-          code-schema validate . --format github
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/before" HEAD^1
+          uvx --from "git+https://github.com/comeni-project/Comeni-Code@e3955f4a68512347171569c805d3d0626b269c48#subdirectory=packages/code-schema" \
+            code-schema validate . --since "$RUNNER_TEMP/before" --format github
