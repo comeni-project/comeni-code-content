@@ -42,8 +42,9 @@ uvx --from "git+https://github.com/comeni-project/Comeni-Code@<sha>#subdirectory
 the newer validator before it merges. Content the pinned validator does not understand is refused
 by name (*this node is schema 2; this validator understands 1*), never misread.
 
-Comeni Code follows this repository's `main` branch and rebuilds its index on every merge.
-Tagged releases are citable snapshots.
+The site where lessons are written follows this repository's `main` and rebuilds its index on every
+merge. Every other site shows published versions, which are numbered, cannot change, and are kept in
+[comeni-code-packages](https://github.com/comeni-project/comeni-code-packages). There are no releases here.
 
 ## What a node will look like
 
